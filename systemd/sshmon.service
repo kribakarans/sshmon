@@ -1,0 +1,19 @@
+[Unit]
+Description=SSH Monitor Service
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/sshmon.sh
+Restart=always
+User=root
+Group=root
+StandardOutput=journal
+StandardError=journal
+
+# Make sure the script runs with sufficient permissions to write to /var/log/sshmon.log
+PermissionsStartOnly=true
+ExecStartPre=/bin/mkdir -m 755 -p /var/log/sshmon
+ExecStartPre=/bin/chown root:root /var/log/sshmon
+
+[Install]
+WantedBy=multi-user.target
